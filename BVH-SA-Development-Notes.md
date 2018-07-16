@@ -1,49 +1,52 @@
 ## Target API
 
-//---------------------------------------------------------------------------------
-// USAGE EXAMPLE
-//--------------------------------------------------------------------------------- 
+`//---------------------------------------------------------------------------------`
+`// USAGE EXAMPLE`
+`//--------------------------------------------------------------------------------- `
 
-// construct a BVH
-BVH bvh( maxLevels, maxItemsPerBin );
+`// construct a BVH`
+`BVH bvh( maxLevels, maxItemsPerBin );`
 
-// insert a bunch of items
-for ( int i=0; i < N; ++I )
-{
-   bvh.insert( bbox[ i ], items[ i ] );
-}
+`// insert a bunch of items`
+`for ( int i=0; i < N; ++I )`
+`{`
+   `bvh.insert( bbox[ i ], items[ i ] );`
+`}`
 
-// build the BVH
-bvh.build( );
+`// build the BVH`
+`bvh.build( );`
 
-// query the BVH
-// ....
+`// query the BVH`
+`// ....`
 
 
-//---------------------------------------------------------------------------------
-// PROPOSED API
-//---------------------------------------------------------------------------------
-template< typename T>
-class BVH
-{
-public:
-   BVH(  int maxLevels, int maxItemsPerBin );
-   void insert( const BoundingBox& b, const T& item );
-   void build( );
+`//---------------------------------------------------------------------------------`
+`// PROPOSED API`
+`//---------------------------------------------------------------------------------`
+`template< typename T>`
+`class BVH`
+`{`
+`public:`
+   `BVH(  int maxLevels, int maxItemsPerBin );`
+   `void insert( const BoundingBox& b, const T& item );`
+   `void build( );`
 
-    const T* getBinContents( int binIdx );
+    `const T* getBinContents( int binIdx );`
 
-   // find bin that contains the point
-   int findBin( const double* pt ) const;
+   `// find bin that contains the point`
 
-   // finds the closest bins to a given point, pt
-   void findClosestBins( const double* pt, int*& bins, int& numBins ) const;
+   `int findBin( const double* pt ) const;`
 
-   // find intersecting bins with a supplied geometric primitive ( note we can template on the first argument)
-   void findIntersectingBins( const Ray& ray, int*& bins, int& numBins ) const;
-   void findIntersectingBins( const BoundingBox& box, int*& bins, int& numBins ) const;
-   void findIntersectingBins( const Sphere& sphere, int*& bins, int& numBins ) const;   
-};
+   `// finds the closest bins to a given point, pt`
+
+   `void findClosestBins( const double* pt, int*& bins, int& numBins ) const;`
+
+   `// find intersecting bins with a supplied geometric primitive ( note we can template on the first argument)`
+
+   `void findIntersectingBins( const Ray& ray, int*& bins, int& numBins ) const;`
+   `void findIntersectingBins( const BoundingBox& box, int*& bins, int& numBins ) const;`
+   `void findIntersectingBins( const Sphere& sphere, int*& bins, int& numBins ) const;   `
+`};`
 
 
 
