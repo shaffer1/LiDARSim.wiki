@@ -28,11 +28,17 @@
 `//---------------------------------------------------------------------------------`
 
 `template< typename T>`
+
 `class BVH`
+
 `{`
+
 `public:`
+
    `BVH(  int maxLevels, int maxItemsPerBin );`
+
    `void insert( const BoundingBox& b, const T& item );`
+
    `void build( );`
 
     `const T* getBinContents( int binIdx );`
