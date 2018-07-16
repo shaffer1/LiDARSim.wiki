@@ -5,15 +5,18 @@
 `//--------------------------------------------------------------------------------- `
 
 `// construct a BVH`
+
 `BVH bvh( maxLevels, maxItemsPerBin );`
 
 `// insert a bunch of items`
+
 `for ( int i=0; i < N; ++I )`
 `{`
    `bvh.insert( bbox[ i ], items[ i ] );`
 `}`
 
 `// build the BVH`
+
 `bvh.build( );`
 
 `// query the BVH`
@@ -23,6 +26,7 @@
 `//---------------------------------------------------------------------------------`
 `// PROPOSED API`
 `//---------------------------------------------------------------------------------`
+
 `template< typename T>`
 `class BVH`
 `{`
